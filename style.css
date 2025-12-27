@@ -1,0 +1,260 @@
+body {
+    margin: 0;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: #4a4a4a;
+    background: #f6f7f3;
+}
+
+section {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.nav {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    right: 40px;
+    display: flex;
+    justify-content: space-between; /* 左右分開 */
+    align-items: center;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.nav li {
+    cursor: pointer;
+    display: inline-block;
+    margin-left: 20px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.nav ul li:hover {
+    animation: blink 1s infinite;
+}
+@keyframes blink {
+    0%, 50%, 100% {
+        color: white; 
+    }
+    25%, 75% {
+        color: #510101ff; 
+}
+}
+
+.logo {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.hero {
+    background: url(hero.jpg) center/cover no-repeat;
+    height: 80vh;
+    position: relative;
+}
+
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #ffffffff
+}
+
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.card p {
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* 主標 */
+.hero-text h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 52px;
+    letter-spacing: 6px;
+    margin: 0;
+    color: #880000ff;
+
+}
+
+/* 副標 */
+.hero-text p {
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+    color: #880000ff
+}
+
+/* logo壓底圖片 */
+.hero-divider {
+    width: 160px;          /* 橫向長度 */
+    height: 450px;          /* 直向高度 → 決定裁切程度 */
+    object-fit: cover;     /* 關鍵：裁切而非變形 */
+    display: block;
+    margin: 16px auto;
+    opacity: 0.5;
+    
+    position: absolute;
+    left: 50%;
+    top: -160%;              /* 控制壓在文字哪裡 */
+    transform: translateX(-50%);
+    width: 970px;
+    z-index: 1;
+}
+
+.about-text p {
+    position: relative;
+    top: 20px; 
+}
+.container {
+    width: 400px;
+    margin: 50px auto;
+}
+
+.photo img{
+    max-width: 100%;
+    height: auto;
+    border-radius: 9999px;
+    margin-top: 40px;
+}
+
+.photo img:hover {
+    filter: grayscale(100%);
+    max-width: 120%;
+}
+
+.photo {
+    width: 160px;
+    margin: 0 auto 10%;
+}
+
+.info {
+    text-align: center;
+}
+
+.info-zh {
+    font-size: 12px;      /* 中文主文字 */
+    margin-bottom: 8px;
+}
+
+.info-en {
+    font-size: 10px;      /* 英文較小 */
+    line-height: 1;
+    opacity: 0.75;        /* 可選：降低存在感 */
+    margin-top: 0;
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 0.3px;
+}
+
+
+.top {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    width: 50px;
+    height: 50px;
+    background-color: #f7bc3dff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #888888;
+    display: flex;              /* 關鍵 */
+    align-items: center;        /* 垂直置中 */
+    justify-content: center;    /* 水平置中 */
+}
+
+h1 {
+    text-align: center;
+    
+    
+}
+
+.works {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+.work-item {
+    position: relative;
+    flex-shrink: 0;
+    flex-basis: 33.3333%;
+    padding: 2px;
+    box-sizing: border-box;
+    line-height: 0;
+}
+
+.work-item img {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.work-item:hover img {
+    filter: blur(3px);
+}
+
+.overlay {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #00000062;
+    color: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.work-item:hover .overlay {
+    opacity: 1;
+}
+
+.IG {
+    position: relative;
+    height: 300px;
+    position: absolute;
+    top: 310%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* 完美置中 */
+}
+
+.footer {
+    position: relative;
+    background-color: #510101ff; /* 長方形背景顏色，可自訂 */
+    height: 90px;           /* 長方形高度，可自訂 */
+    width: 100%;
+}
+
+.footer-content {
+    position: absolute;
+    bottom: 30px;  /* 距離底部 10px，可調整 */
+    right: 350px;   /* 距離右邊 20px，可調整 */
+    color: #ffe7e7ff;  /* 文字顏色 */
+    display: flex;
+    gap: 20px;     /* 文字間距 */
+}
